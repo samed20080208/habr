@@ -1,0 +1,37 @@
+﻿@page "{id:int}"
+@model habr.Pages.DetailsModel
+@{
+    ViewData["Title"] = Model.Article.Title;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-page="/Index">Ana Səhifə</a></li>
+                    <li class="breadcrumb-item active">Xəbər Detalı</li>
+                </ol>
+            </nav>
+
+            <h1 class="display-4">@Model.Article.Title</h1>
+            <p class="text-muted">
+                Tarix: @Model.Article.CreatedAt.ToString("dd MMMM yyyy") | Müəllif: @Model.Article.Author
+            </p>
+            <hr />
+
+            @if (!string.IsNullOrEmpty(Model.Article.ImageUrl))
+            {
+                <img src="@Model.Article.ImageUrl" class="img-fluid rounded mb-4 w-100" style="max-height: 500px; object-fit: cover;" alt="article image">
+            }
+
+            <div class="article-content" style="font-size: 1.2rem; line-height: 1.8; white-space: pre-wrap;">
+                @Model.Article.Content
+            </div>
+
+            <div class="mt-5 mb-5">
+                <a asp-page="/Index" class="btn btn-outline-secondary">← Geri Qayıt</a>
+            </div>
+        </div>
+    </div>
+</div>

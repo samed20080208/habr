@@ -1,0 +1,28 @@
+﻿@page
+@model habr.Pages.CreateModel
+@{
+    ViewData["Title"] = "Yeni Məqalə";
+}
+
+<div class="container mt-5">
+    <h2>Yeni Məqalə Əlavə Et</h2>
+    <form method="post" class="col-md-8 shadow p-4 border rounded">
+        <div class="mb-3">
+            <label>Məqalə Başlığı</label>
+            <input asp-for="Article.Title" class="form-control" placeholder="Başlığı daxil edin..." />
+        </div>
+        <div class="mb-3">
+            <label>Şəkil Linki (URL)</label>
+            <input asp-for="Article.ImageUrl" class="form-control" placeholder="https://..." />
+        </div>
+        <div class="mb-3">
+            <label>Müəllif</label>
+            <input asp-for="Article.Author" class="form-control" value="Admin" />
+        </div>
+        <div class="mb-3">
+            <label>Məqalə Mətni</label>
+            <textarea asp-for="Article.Content" class="form-control" rows="10"></textarea>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Yadda Saxla (Save)</button>
+    </form>
+</div>
